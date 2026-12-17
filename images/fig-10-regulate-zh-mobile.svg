@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 490" role="img" aria-label="美國各州歷年通過的 AI 監管措施數量（2023–2026）">
+
+  <style>
+    .t-title { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 800; fill: #0f172a; }
+    .t-sub { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-lbl { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 600; fill: #1e293b; }
+    .t-ax { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-num { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-weight: 700; }
+    .anim-in { animation: fadeRise 0.8s ease-out both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.22s; }
+    .anim-d3 { animation-delay: 0.34s; }
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
+    .pulse-dot { animation: pulseRing 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fadeRise {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <rect x="0" y="0" width="420" height="490" rx="14" fill="#f8fafc"/>
+  <rect x="8" y="8" width="404" height="474" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="42" class="t-title" font-size="16">聯邦空轉之際，美國州級 AI 法案暴增十倍</text>
+  <text x="24" y="66" class="t-sub" font-size="15">各州通過之 AI 措施與決議數（*截至 9/9；**截至 10 月初）</text>
+  <line x1="58" y1="392.0" x2="394" y2="392.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="50" y="396.0" text-anchor="end" class="t-ax" font-size="15">0</text>
+  <line x1="58" y1="306.4" x2="394" y2="306.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="50" y="310.4" text-anchor="end" class="t-ax" font-size="15">100</text>
+  <line x1="58" y1="220.8" x2="394" y2="220.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="50" y="224.8" text-anchor="end" class="t-ax" font-size="15">200</text>
+  <line x1="58" y1="135.1" x2="394" y2="135.1" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="50" y="139.1" text-anchor="end" class="t-ax" font-size="15">300</text>
+  <rect x="79.8" y="368.9" width="40.3" height="23.1" rx="5" fill="#0284c7" class="anim-in"/>
+  <text x="99.94999999999999" y="412" text-anchor="middle" class="t-ax" font-size="15">2023</text>
+  <text x="99.94999999999999" y="360.9" text-anchor="middle" class="t-num" font-size="15" fill="#0284c7">27</text>
+  <rect x="163.8" y="332.1" width="40.3" height="59.9" rx="5" fill="#0284c7" class="anim-in"/>
+  <text x="183.95000000000002" y="412" text-anchor="middle" class="t-ax" font-size="15">2024*</text>
+  <text x="183.95000000000002" y="324.1" text-anchor="middle" class="t-num" font-size="15" fill="#0284c7">70</text>
+  <rect x="247.8" y="197.6" width="40.3" height="194.4" rx="5" fill="#0284c7" class="anim-in"/>
+  <text x="267.95" y="412" text-anchor="middle" class="t-ax" font-size="15">2025</text>
+  <text x="267.95" y="189.6" text-anchor="middle" class="t-num" font-size="15" fill="#0284c7">227</text>
+  <rect x="331.9" y="152.2" width="40.3" height="239.8" rx="5" fill="#1e3a8a" class="anim-in"/>
+  <text x="352.04999999999995" y="412" text-anchor="middle" class="t-ax" font-size="15">2026**</text>
+  <text x="352.04999999999995" y="144.2" text-anchor="middle" class="t-num" font-size="15" fill="#1e3a8a">280</text>
+  <text x="24" y="470" class="t-sub" font-size="15">來源：NCSL / MIT Tech Review（Flourish 31265238）</text>
+</svg>

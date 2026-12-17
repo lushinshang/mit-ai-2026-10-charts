@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-label="AI 在頂尖專家級數學難題上的 pass@1 準確率飆升（2025–2026）">
+
+  <style>
+    .t-title { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 800; fill: #0f172a; }
+    .t-sub { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-lbl { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 600; fill: #1e293b; }
+    .t-ax { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-num { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-weight: 700; }
+    .anim-in { animation: fadeRise 0.8s ease-out both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.22s; }
+    .anim-d3 { animation-delay: 0.34s; }
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
+    .pulse-dot { animation: pulseRing 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fadeRise {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <rect x="0" y="0" width="960" height="480" rx="14" fill="#f8fafc"/>
+  <rect x="8" y="8" width="944" height="464" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="42" class="t-title" font-size="20">專家級數學難題 pass@1 從 5% 衝到 100%</text>
+  <text x="36" y="66" class="t-sub" font-size="14">一年半內在最困難數學基準測試的一次通過率（%）</text>
+  <text x="215" y="127" text-anchor="end" class="t-lbl" font-size="14">o4-mini (25-04)</text>
+  <rect x="225" y="112" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="112" width="34.5" height="20" rx="5" fill="#475569" class="anim-in"/>
+  <text x="265.5" y="127" class="t-num" font-size="14" fill="#475569">5%</text>
+  <text x="215" y="167" text-anchor="end" class="t-lbl" font-size="14">GPT-5 (25-08)</text>
+  <rect x="225" y="152" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="152" width="151.8" height="20" rx="5" fill="#475569" class="anim-in"/>
+  <text x="382.8" y="167" class="t-num" font-size="14" fill="#475569">22%</text>
+  <text x="215" y="207" text-anchor="end" class="t-lbl" font-size="14">GPT-5.2 Pro (25-12)</text>
+  <rect x="225" y="192" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="192" width="317.4" height="20" rx="5" fill="#0284c7" class="anim-in"/>
+  <text x="548.4" y="207" class="t-num" font-size="14" fill="#0284c7">46%</text>
+  <text x="215" y="247" text-anchor="end" class="t-lbl" font-size="14">GPT-5.4 Pro (26-03)</text>
+  <rect x="225" y="232" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="232" width="407.1" height="20" rx="5" fill="#0284c7" class="anim-in"/>
+  <text x="638.1" y="247" class="t-num" font-size="14" fill="#0284c7">59%</text>
+  <text x="215" y="287" text-anchor="end" class="t-lbl" font-size="14">GPT-5.5 Pro (26-04)</text>
+  <rect x="225" y="272" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="272" width="538.2" height="20" rx="5" fill="#0284c7" class="anim-in"/>
+  <text x="769.2" y="287" class="t-num" font-size="14" fill="#0284c7">78%</text>
+  <text x="215" y="327" text-anchor="end" class="t-lbl" font-size="14">Claude Fable 5 (26-06)</text>
+  <rect x="225" y="312" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="312" width="621.0" height="20" rx="5" fill="#059669" class="anim-in"/>
+  <text x="852.0" y="327" class="t-num" font-size="14" fill="#059669">90%</text>
+  <text x="215" y="367" text-anchor="end" class="t-lbl" font-size="14">GPT-6 Astra (26-09)</text>
+  <rect x="225" y="352" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="352" width="676.2" height="20" rx="5" fill="#059669" class="anim-in"/>
+  <text x="907.2" y="367" class="t-num" font-size="14" fill="#059669">98%</text>
+  <text x="215" y="407" text-anchor="end" class="t-lbl" font-size="14">GPT 6.1 Sol (26-09)</text>
+  <rect x="225" y="392" width="690" height="20" rx="5" fill="#e2e8f0"/>
+  <rect x="225" y="392" width="690.0" height="20" rx="5" fill="#059669" class="anim-in"/>
+  <text x="921.0" y="407" class="t-num" font-size="14" fill="#059669">100%</text>
+  <text x="36" y="460" class="t-sub" font-size="14">來源：MIT Tech Review（Flourish 31264731）</text>
+</svg>

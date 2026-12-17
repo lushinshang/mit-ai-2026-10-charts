@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="美國地方政府對資料中心與各類科技設施頒布暫停令數量激增">
+
+  <style>
+    .t-title { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 800; fill: #0f172a; }
+    .t-sub { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-lbl { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 600; fill: #1e293b; }
+    .t-ax { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-num { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-weight: 700; }
+    .anim-in { animation: fadeRise 0.8s ease-out both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.22s; }
+    .anim-d3 { animation-delay: 0.34s; }
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
+    .pulse-dot { animation: pulseRing 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fadeRise {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <rect x="0" y="0" width="960" height="500" rx="14" fill="#f8fafc"/>
+  <rect x="8" y="8" width="944" height="484" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="42" class="t-title" font-size="20">資料中心地方暫停令（Moratorium）爆發</text>
+  <text x="36" y="66" class="t-sub" font-size="14">美國地方政府資料中心暫停開發紀錄統計（2022–2026）</text>
+  <line x1="84" y1="418.0" x2="912" y2="418.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="76" y="422.0" text-anchor="end" class="t-ax" font-size="14">0</text>
+  <line x1="84" y1="340.0" x2="912" y2="340.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="76" y="344.0" text-anchor="end" class="t-ax" font-size="14">250</text>
+  <line x1="84" y1="262.0" x2="912" y2="262.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="76" y="266.0" text-anchor="end" class="t-ax" font-size="14">500</text>
+  <line x1="84" y1="184.0" x2="912" y2="184.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="76" y="188.0" text-anchor="end" class="t-ax" font-size="14">750</text>
+  <line x1="84" y1="106.0" x2="912" y2="106.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="76" y="110.0" text-anchor="end" class="t-ax" font-size="14">1000</text>
+  <rect x="123.8" y="415.0" width="86.1" height="3.0" rx="4" fill="#0284c7" class="anim-in"/>
+  <text x="166.85" y="438" text-anchor="middle" class="t-ax" font-size="14">2022</text>
+  <text x="166.85" y="408.0" text-anchor="middle" class="t-num" font-size="14" fill="#0284c7">2</text>
+  <rect x="289.4" y="415.0" width="86.1" height="3.0" rx="4" fill="#0284c7" class="anim-in"/>
+  <text x="332.45" y="438" text-anchor="middle" class="t-ax" font-size="14">2023</text>
+  <text x="332.45" y="408.0" text-anchor="middle" class="t-num" font-size="14" fill="#0284c7">4</text>
+  <rect x="454.9" y="415.0" width="86.1" height="3.0" rx="4" fill="#0284c7" class="anim-in"/>
+  <text x="497.95" y="438" text-anchor="middle" class="t-ax" font-size="14">2024</text>
+  <text x="497.95" y="408.0" text-anchor="middle" class="t-num" font-size="14" fill="#0284c7">8</text>
+  <rect x="620.5" y="398.3" width="86.1" height="19.7" rx="4" fill="#d97706" class="anim-in"/>
+  <text x="663.55" y="438" text-anchor="middle" class="t-ax" font-size="14">2025</text>
+  <text x="663.55" y="391.3" text-anchor="middle" class="t-num" font-size="14" fill="#d97706">63</text>
+  <rect x="786.1" y="126.9" width="86.1" height="291.1" rx="4" fill="#dc2626" class="anim-in"/>
+  <text x="829.15" y="438" text-anchor="middle" class="t-ax" font-size="14">2026(累計)</text>
+  <text x="829.15" y="119.9" text-anchor="middle" class="t-num" font-size="14" fill="#dc2626">933</text>
+  <text x="36" y="480" class="t-sub" font-size="14">來源：MIT Tech Review（Flourish 31264994，計次資料集）</text>
+</svg>

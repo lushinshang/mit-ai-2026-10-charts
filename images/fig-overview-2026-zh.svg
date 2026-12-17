@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="導讀總覽圖：2026 年 AI 雙軌失衡——加速衝刺軌與實體煞車軌的因果張力">
+
+  <style>
+    .t-title { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 800; fill: #0f172a; }
+    .t-sub { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-lbl { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 600; fill: #1e293b; }
+    .t-ax { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-num { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-weight: 700; }
+    .anim-in { animation: fadeRise 0.8s ease-out both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.22s; }
+    .anim-d3 { animation-delay: 0.34s; }
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
+    .pulse-dot { animation: pulseRing 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fadeRise {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <rect x="0" y="0" width="960" height="520" rx="14" fill="#f8fafc"/>
+  <rect x="8" y="8" width="944" height="504" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <text x="36" y="42" class="t-title" font-size="20">2026 年 AI 雙軌失衡全景：演算法狂飆與實體世界拉起煞車</text>
+  <text x="36" y="66" class="t-sub" font-size="14">上方「能力與風險軌」指數加速，下方「經濟、能源與治理軌」同步承壓反彈</text>
+  <rect x="36" y="92" width="888" height="168" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="54" y="118" class="t-lbl" font-size="14" fill="#1e3a8a">▲ 軌道 A：技術與威脅加速（圖 2–5）</text>
+  <rect x="54" y="134" width="196" height="108" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.5" class="anim-in"/>
+  <text x="70" y="160" class="t-lbl" font-size="14">美中差距縮小</text>
+  <text x="70" y="184" class="t-sub" font-size="14">中國開放權重模型</text>
+  <text x="70" y="204" class="t-sub" font-size="14">僅落後美國 3–6 個月</text>
+  <rect x="272" y="134" width="196" height="108" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5" class="anim-in anim-d1"/>
+  <text x="288" y="160" class="t-lbl" font-size="14">自我加速研發</text>
+  <text x="288" y="184" class="t-sub" font-size="14">METR 時間視界 129 天倍增</text>
+  <text x="288" y="204" class="t-sub" font-size="14">AI 輔助寫碼占 80%</text>
+  <rect x="490" y="134" width="196" height="108" rx="8" fill="#fff" stroke="#059669" stroke-width="1.5" class="anim-in anim-d2"/>
+  <text x="506" y="160" class="t-lbl" font-size="14">數學難題突破</text>
+  <text x="506" y="184" class="t-sub" font-size="14">專家數學 pass@1 達 100%</text>
+  <text x="506" y="204" class="t-sub" font-size="14">但可解釋性引發學界爭議</text>
+  <rect x="708" y="134" width="196" height="108" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.5" class="anim-in anim-d3"/>
+  <text x="724" y="160" class="t-lbl" font-size="14">CVE 與網攻暴衝</text>
+  <text x="724" y="184" class="t-sub" font-size="14">2026 CVE 破 10.7 萬筆</text>
+  <text x="724" y="204" class="t-sub" font-size="14">武器化壓縮至 24 小時內</text>
+  <line x1="250" y1="188" x2="272" y2="188" stroke="#0284c7" stroke-width="2.5" class="flow-line"/>
+  <line x1="468" y1="188" x2="490" y2="188" stroke="#7c3aed" stroke-width="2.5" class="flow-line"/>
+  <line x1="686" y1="188" x2="708" y2="188" stroke="#dc2626" stroke-width="2.5" class="flow-line"/>
+  <rect x="36" y="286" width="888" height="186" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="54" y="312" class="t-lbl" font-size="14" fill="#d97706">▼ 軌道 B：算力、經濟、能源與治理煞車（圖 1, 6–10）</text>
+  <rect x="54" y="328" width="265" height="122" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.5" class="anim-in"/>
+  <text x="70" y="354" class="t-lbl" font-size="14">算力與供應鏈承壓</text>
+  <text x="70" y="378" class="t-sub" font-size="14">算力年增 3–4x、Nvidia 腰斬</text>
+  <text x="70" y="398" class="t-sub" font-size="14">轉向推理時間與小型化架構</text>
+  <rect x="346" y="328" width="265" height="122" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.5" class="anim-in anim-d1"/>
+  <text x="362" y="354" class="t-lbl" font-size="14">基建反噬與 ROI 落差</text>
+  <text x="362" y="378" class="t-sub" font-size="14">算力佔美 GDP 1.49% 卻未回本</text>
+  <text x="362" y="398" class="t-sub" font-size="14">電網吃緊推升地方暫停令暴增</text>
+  <rect x="638" y="328" width="266" height="122" rx="8" fill="#fff" stroke="#1e3a8a" stroke-width="1.5" class="anim-in anim-d2"/>
+  <text x="654" y="354" class="t-lbl" font-size="14">民意焦慮與州法落地</text>
+  <text x="654" y="378" class="t-sub" font-size="14">62% 美民眾憂政府監管不足</text>
+  <text x="654" y="398" class="t-sub" font-size="14">2026 州級 AI 措施達 280 件</text>
+  <line x1="319" y1="388" x2="346" y2="388" stroke="#d97706" stroke-width="2.5" class="flow-line"/>
+  <line x1="611" y1="388" x2="638" y2="388" stroke="#1e3a8a" stroke-width="2.5" class="flow-line"/>
+  <text x="36" y="500" class="t-sub" font-size="14">綜合因果整理：MIT Technology Review 2026 年度 10 圖表交叉結構</text>
+
+</svg>

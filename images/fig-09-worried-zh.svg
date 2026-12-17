@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="皮尤研究中心民調——美國兩黨多數民眾皆擔憂 AI 監管不足（2024 vs 2026）">
+
+  <style>
+    .t-title { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 800; fill: #0f172a; }
+    .t-sub { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-lbl { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 600; fill: #1e293b; }
+    .t-ax { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-num { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-weight: 700; }
+    .anim-in { animation: fadeRise 0.8s ease-out both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.22s; }
+    .anim-d3 { animation-delay: 0.34s; }
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
+    .pulse-dot { animation: pulseRing 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fadeRise {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <rect x="0" y="0" width="960" height="500" rx="14" fill="#f8fafc"/>
+  <rect x="8" y="8" width="944" height="484" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="42" class="t-title" font-size="20">跨黨派多數美國人擔憂「AI 監管不足」</text>
+  <text x="36" y="66" class="t-sub" font-size="14">Pew Research 調查（已依原報告更正原圖圖例對調）：2024 vs 2026</text>
+  <text x="215" y="133" text-anchor="end" class="t-lbl" font-size="14">全體美國成人 (2024)</text>
+  <rect x="225" y="116" width="410.1" height="24" fill="#dc2626" class="anim-in"/>
+  <rect x="635.1" y="116" width="148.5" height="24" fill="#0284c7" class="anim-in"/>
+  <rect x="783.6" y="116" width="148.4" height="24" fill="#cbd5e1" class="anim-in"/>
+  <text x="430.05" y="132" text-anchor="middle" class="t-num" font-size="14" fill="#fff">58%</text>
+  <text x="709.35" y="132" text-anchor="middle" class="t-num" font-size="14" fill="#fff">21%</text>
+  <text x="215" y="181" text-anchor="end" class="t-lbl" font-size="14">全體美國成人 (2026)</text>
+  <rect x="225" y="164" width="438.3" height="24" fill="#dc2626" class="anim-in"/>
+  <rect x="663.3" y="164" width="134.3" height="24" fill="#0284c7" class="anim-in"/>
+  <rect x="797.5999999999999" y="164" width="134.4" height="24" fill="#cbd5e1" class="anim-in"/>
+  <text x="444.15" y="180" text-anchor="middle" class="t-num" font-size="14" fill="#fff">62%</text>
+  <text x="730.4499999999999" y="180" text-anchor="middle" class="t-num" font-size="14" fill="#fff">19%</text>
+  <text x="215" y="229" text-anchor="end" class="t-lbl" font-size="14">共和黨傾向 (2024)</text>
+  <rect x="225" y="212" width="388.9" height="24" fill="#dc2626" class="anim-in"/>
+  <rect x="613.9" y="212" width="176.8" height="24" fill="#0284c7" class="anim-in"/>
+  <rect x="790.7" y="212" width="141.3" height="24" fill="#cbd5e1" class="anim-in"/>
+  <text x="419.45" y="228" text-anchor="middle" class="t-num" font-size="14" fill="#fff">55%</text>
+  <text x="702.3" y="228" text-anchor="middle" class="t-num" font-size="14" fill="#fff">25%</text>
+  <text x="215" y="277" text-anchor="end" class="t-lbl" font-size="14">共和黨傾向 (2026)</text>
+  <rect x="225" y="260" width="367.6" height="24" fill="#dc2626" class="anim-in"/>
+  <rect x="592.6" y="260" width="162.6" height="24" fill="#0284c7" class="anim-in"/>
+  <rect x="755.2" y="260" width="176.8" height="24" fill="#cbd5e1" class="anim-in"/>
+  <text x="408.8" y="276" text-anchor="middle" class="t-num" font-size="14" fill="#fff">52%</text>
+  <text x="673.9" y="276" text-anchor="middle" class="t-num" font-size="14" fill="#fff">23%</text>
+  <text x="215" y="325" text-anchor="end" class="t-lbl" font-size="14">民主黨傾向 (2024)</text>
+  <rect x="225" y="308" width="452.5" height="24" fill="#dc2626" class="anim-in"/>
+  <rect x="677.5" y="308" width="120.2" height="24" fill="#0284c7" class="anim-in"/>
+  <rect x="797.7" y="308" width="134.3" height="24" fill="#cbd5e1" class="anim-in"/>
+  <text x="451.25" y="324" text-anchor="middle" class="t-num" font-size="14" fill="#fff">64%</text>
+  <text x="737.6" y="324" text-anchor="middle" class="t-num" font-size="14" fill="#fff">17%</text>
+  <text x="215" y="373" text-anchor="end" class="t-lbl" font-size="14">民主黨傾向 (2026)</text>
+  <rect x="225" y="356" width="516.1" height="24" fill="#dc2626" class="anim-in"/>
+  <rect x="741.1" y="356" width="106.0" height="24" fill="#0284c7" class="anim-in"/>
+  <rect x="847.1" y="356" width="84.9" height="24" fill="#cbd5e1" class="anim-in"/>
+  <text x="483.05" y="372" text-anchor="middle" class="t-num" font-size="14" fill="#fff">73%</text>
+  <text x="794.1" y="372" text-anchor="middle" class="t-num" font-size="14" fill="#fff">15%</text>
+  <rect x="36" y="442" width="12" height="12" rx="2" fill="#dc2626"/><text x="54" y="452" class="t-lbl" font-size="14">擔心監管不足</text>
+  <rect x="164" y="442" width="12" height="12" rx="2" fill="#0284c7"/><text x="182" y="452" class="t-lbl" font-size="14">擔心管太多</text>
+  <rect x="284" y="442" width="12" height="12" rx="2" fill="#cbd5e1"/><text x="302" y="452" class="t-lbl" font-size="14">不確定</text>
+  <text x="36" y="480" class="t-sub" font-size="14">來源：Pew Research Center（2026-10 實地調查）</text>
+</svg>

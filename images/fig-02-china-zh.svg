@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="美、中、歐 AI 模型能力評分（ECI）演進趨勢（2024–2026）">
+
+  <style>
+    .t-title { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 800; fill: #0f172a; }
+    .t-sub { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-lbl { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 600; fill: #1e293b; }
+    .t-ax { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-weight: 500; fill: #475569; }
+    .t-num { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-weight: 700; }
+    .anim-in { animation: fadeRise 0.8s ease-out both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.22s; }
+    .anim-d3 { animation-delay: 0.34s; }
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
+    .pulse-dot { animation: pulseRing 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fadeRise {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <rect x="0" y="0" width="960" height="520" rx="14" fill="#f8fafc"/>
+  <rect x="8" y="8" width="944" height="504" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="42" class="t-title" font-size="20">中國開放權重模型緊追美國（差距 3–6 個月）</text>
+  <text x="36" y="66" class="t-sub" font-size="14">Epoch 能力指數（ECI）：美國、中國與歐盟代表模型對比</text>
+  <line x1="76" y1="388.8" x2="912" y2="388.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="392.8" text-anchor="end" class="t-ax" font-size="14">130</text>
+  <line x1="76" y1="303.9" x2="912" y2="303.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="307.9" text-anchor="end" class="t-ax" font-size="14">145</text>
+  <line x1="76" y1="219.1" x2="912" y2="219.1" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="223.1" text-anchor="end" class="t-ax" font-size="14">160</text>
+  <line x1="76" y1="134.3" x2="912" y2="134.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="138.3" text-anchor="end" class="t-ax" font-size="14">175</text>
+  <text x="127.2" y="456" text-anchor="middle" class="t-ax" font-size="14">2024末</text>
+  <text x="383.1" y="456" text-anchor="middle" class="t-ax" font-size="14">2025中</text>
+  <text x="553.7" y="456" text-anchor="middle" class="t-ax" font-size="14">2026初</text>
+  <text x="860.8" y="456" text-anchor="middle" class="t-ax" font-size="14">2026末</text>
+  <polyline points="110.1,358.7 198.8,309.4 311.4,292.5 417.2,275.7 512.8,258.7 536.7,234.1 615.1,218.1 703.9,197.8 782.3,171.0 847.2,149.3 877.9,134.3" fill="none" stroke="#0284c7" stroke-width="3" class="anim-in"/>
+  <circle cx="877.9" cy="134.3" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+  <polyline points="116.9,404.0 209.1,379.4 229.6,340.1 403.6,313.4 502.5,301.0 526.4,296.9 577.6,282.5 656.1,265.3 738.0,228.1 830.1,213.8" fill="none" stroke="#dc2626" stroke-width="3" class="anim-in"/>
+  <circle cx="830.1" cy="213.8" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+  <polyline points="331.9,372.5 662.9,331.0 813.0,258.8 836.9,247.8" fill="none" stroke="#d97706" stroke-width="3" class="anim-in"/>
+  <circle cx="836.9" cy="247.8" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+  <text x="871.9" y="124.30000000000001" text-anchor="end" class="t-num" font-size="14" fill="#0284c7">美國 GPT-6.3 (175)</text>
+  <text x="824.1" y="203.8" text-anchor="end" class="t-num" font-size="14" fill="#dc2626">中國 Kimi K3.1 (160.9)</text>
+  <text x="830.9" y="265.8" text-anchor="end" class="t-num" font-size="14" fill="#d97706">歐盟 Mistral 4 (154.9)</text>
+  <circle cx="82" cy="466" r="5" fill="#0284c7"/><text x="92" y="470" class="t-lbl" font-size="14">美國</text>
+  <circle cx="142" cy="466" r="5" fill="#dc2626"/><text x="152" y="470" class="t-lbl" font-size="14">中國</text>
+  <circle cx="202" cy="466" r="5" fill="#d97706"/><text x="212" y="470" class="t-lbl" font-size="14">歐盟</text>
+  <text x="36" y="500" class="t-sub" font-size="14">來源：Epoch AI ECI（Flourish 31257729）</text>
+</svg>
