@@ -145,6 +145,15 @@ code{border-radius:var(--th-radius-code)}
 </style>
 <style data-polish>
 /* Interactive chart wrapper & tooltip styles (mobile-first, tech-blue blueprint) */
+h2, h3 {
+  scroll-margin-top: 72px;
+}
+figure.has-ic figcaption {
+  display: none;
+}
+.ic-svg [tabindex]:focus:not(:focus-visible) {
+  outline: none;
+}
 .ic-wrap {
   position: relative;
   background: #ffffff;
@@ -251,13 +260,24 @@ code{border-radius:var(--th-radius-code)}
   flex-wrap: wrap;
   gap: 6px;
 }
+.ic-tip.is-inline {
+  position: static;
+  opacity: 1;
+  max-width: none;
+  margin-top: 8px;
+  display: none;
+}
+.ic-tip.is-inline.show {
+  display: block;
+}
 .ic-table-wrap {
-  max-height: 320px;
-  overflow-y: auto;
   overflow-x: auto;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   margin-top: 6px;
+}
+.ic-table th, .ic-table td {
+  white-space: nowrap;
 }
 .ic-table {
   width: 100%;
@@ -292,10 +312,10 @@ code{border-radius:var(--th-radius-code)}
 <p class="eyebrow">深度導讀｜2026 AI 年度轉折</p>
 <h1>2026 AI 年度回顧：模型更強了，電力、資安與監管跟得上嗎？</h1>
 <p class="lede">MIT Technology Review 年度 10 張圖表深度導讀（含繁中互動圖表與來源查證）</p>
-<p class="byline">整理：2026-12-18｜資料截至 2026-12-18</p>
+<p class="byline">2026-12-18 整理｜原文發表於 2026-12-17</p>
 </header>
 <main id="main"><article>
-<figure class="hero-figure"><img src="images/hero-mit-2026.webp" alt="封面插畫：發光伺服器機櫃、電路防護盾牌與高壓電塔交織的 2026 AI 雙軌失衡意象" width="1672" height="941" loading="eager" style="--ar-d:1672/941" tabindex="0" role="button" aria-label="放大圖片：封面插畫：發光伺服器機櫃、電路防護盾牌與高壓電塔交織的 2026 AI 雙軌失衡意象"><figcaption>封面插畫：發光伺服器機櫃、電路防護盾牌與高壓電塔交織的 2026 AI 雙軌失衡意象</figcaption></figure>
+<figure class="hero-figure"><img src="images/hero-mit-2026.webp" alt="伺服器機櫃、電路防護盾牌與高壓電塔構成的 2026 AI 算力與基礎設施對照" width="1672" height="941" loading="eager" style="--ar-d:1672/941" tabindex="0" role="button" aria-label="放大圖片：伺服器機櫃、電路防護盾牌與高壓電塔構成的 2026 AI 算力與基礎設施對照"><figcaption>伺服器機櫃、電路防護盾牌與高壓電塔構成的 2026 AI 算力與基礎設施對照</figcaption></figure>
 <aside class="note"><p><strong>還沒讀過原文？</strong> <em>MIT Technology Review</em> 每年年底會用圖表回顧 AI 產業，今年這篇是〈<a href="https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/" target="_blank" rel="noopener noreferrer">These 10 charts show what changed in AI in 2026</a>〉（12/17）。想先看逐段原文翻譯，可點此讀<a href="translation-zh.html">完整繁體中文譯本</a>。本文將 10 張圖表全部重繪為繁中互動圖表，並分成四條主線來看。</p></aside>
 <hr>
 <section class="summary-card" aria-labelledby="sec-1">
@@ -307,21 +327,21 @@ code{border-radius:var(--th-radius-code)}
 <hr>
 </section>
 <h2 id="sec-2">一、技術與威脅的自我加速</h2>
-<h3>1. 美中模型能力差距縮短到 3 至 6 個月</h3>
+<h3>1. 美中模型能力差距縮短到 3–6 個月</h3>
 <p><strong>美國靠閉源前沿領先，中國靠可免費下載的開放權重模型快速逼近。</strong></p>
 <figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-02-china-zh-mobile.svg"><img src="images/fig-02-china-zh.svg" alt="美、中、歐 AI 模型能力評分（ECI）演進趨勢（2024–2026）" width="960" height="520" loading="lazy" style="--ar-d:960/520;--ar-m:420/540" tabindex="0" role="button" aria-label="放大圖片：美、中、歐 AI 模型能力評分（ECI）演進趨勢（2024–2026）"></picture><figcaption>美、中、歐 AI 模型能力評分（ECI）演進趨勢（2024–2026）</figcaption></figure>
-<p>在整合超過 50 項基準測試的 Epoch 能力指數（ECI）上，2024 年 9 月美國 <code>o1-mini</code> 為 135.3 分、中國 <code>Qwen2.5-72B</code> 為 127.3 分；到了 2026 年底，美國前沿模型已達 175 分，中國開放權重模型也追到 160.9 分，大約等於美國三到六個月前的水準。點選上圖各資料點可看個別模型與機構。</p>
+<p>在整合超過 50 項基準測試的 Epoch 能力指數（ECI）上，2024 年 9 月美國 o1-mini 為 135.3 分、中國 Qwen2.5-72B 為 127.3 分；到了 2026 年底，美國前沿模型達 175 分，中國開放權重模型最高來到 160.9 分（10 月 Kimi K3.1 Pro；12 月 DeepSeek V4.1 Flash 為 158.9 分），大致落在美國 2026 年 3–6 個月前的水準；歐盟 Mistral Large 4 則為 154.9 分。</p>
 <aside class="note"><p><strong>🔎 查證邊界</strong>：開放權重（open-weight）通常不含訓練資料與完整訓練程式碼。權重一旦公開，安全限制可以被低成本微調移除，且無法從遠端撤回；但這也讓企業與政府能在完全斷網的內網環境部署模型做弱點掃描，不必把敏感原始碼傳給外部 API。</p></aside>
 <h3>2. 「Claude 寫了 80% 程式碼」還談不上 AI 自我改進</h3>
 <p><strong>以人類專家耗時計算，模型有一半機率能獨立完成的任務長度每 4 個月翻倍，但研發加速仍靠人類主導。</strong></p>
 <figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-03-metr-zh-mobile.svg"><img src="images/fig-03-metr-zh.svg" alt="METR 模型任務時間視界（Time Horizon 1.1）指數成長趨勢" width="960" height="520" loading="lazy" style="--ar-d:960/520;--ar-m:420/540" tabindex="0" role="button" aria-label="放大圖片：METR 模型任務時間視界（Time Horizon 1.1）指數成長趨勢"></picture><figcaption>METR 模型任務時間視界（Time Horizon 1.1）指數成長趨勢</figcaption></figure>
-<p>METR 的 <code>Time Horizon 1.1</code> 快照顯示，2023 年後模型在軟體工程與研究任務的 50% 成功率時間視界約每 <strong>128.7 天</strong>（信賴區間 104–158 天）翻一倍，到 2026 年 4 月 <code>Claude Mythos Preview</code> 已達 1,044.8 分鐘（約 17.4 小時）。</p>
+<p>METR 的 Time Horizon 1.1 快照顯示，2023 年後模型在軟體工程與研究任務的 50% 成功率時間視界約每 <strong>128.7 天</strong>（信賴區間 104–158 天）翻一倍，到 2026 年 4 月 Claude Mythos Preview 已達 1,044.8 分鐘（約 17.4 小時）。</p>
 <aside class="note"><p><strong>🔎 查證邊界</strong>：原文把 Anthropic 6 月「Claude 寫了公司 80% 程式碼」與 METR 11 月報告並列為「AI 佔研發加速約 80%」。回頭核對 <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener noreferrer">Anthropic 原文</a> 與 <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" target="_blank" rel="noopener noreferrer">METR 11 月 5 日評估</a>：寫了多少行程式碼，與誰在做研究決策是兩回事；METR 估計研發速度確實提高為 <strong>1.9 倍</strong>（區間 1.5–2.8 倍），但僅寫明「大部分來自人類使用 AI 工具輔助」，且 Anthropic 刪除了部分高資訊量證據。若把成功率門檻從 50% 拉高到 80%，時間視界會短很多。比較實際的工程麻煩是：AI 一天產出的程式碼，人類審查員看不完，審查容易變成蓋章。</p></aside>
 <p><strong>能力在漲，但誰來審查這些產出？</strong> 這個問題在數學基準上更明顯。</p>
 <h3>3. 高難度數學測驗來到 100%，但千禧年難題爭議未解</h3>
 <p><strong>模型在專家級數學基準的 <code>pass@1</code> 準確率一年半從 5% 來到 100%，但暴力解法讓數學界感到不安。</strong></p>
 <figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-04-math-zh-mobile.svg"><img src="images/fig-04-math-zh.svg" alt="AI 在頂尖專家級數學難題上的 pass@1 準確率飆升（2025–2026）" width="960" height="480" loading="lazy" style="--ar-d:960/480;--ar-m:420/510" tabindex="0" role="button" aria-label="放大圖片：AI 在頂尖專家級數學難題上的 pass@1 準確率飆升（2025–2026）"></picture><figcaption>AI 在頂尖專家級數學難題上的 pass@1 準確率飆升（2025–2026）</figcaption></figure>
-<p>上圖最頂端的 <code>GPT 6.1 Sol (max)</code> 動用了最大推論算力，且題目存在訓練資料重疊或題數限制的可能，不能與早期 <code>o4-mini</code> 直接劃上等號。</p>
+<p>上圖最頂端的 GPT 6.1 Sol (max) 動用了最大推論算力，且題目存在訓練資料重疊或題數限制的可能，不能與早期 o4-mini 直接劃上等號。</p>
 <aside class="note"><p><strong>🔎 查證邊界</strong>：原文提到 OpenAI 9 月宣稱解出千禧年大獎難題之一的納維-斯托克斯方程（Navier-Stokes），以及有研究人員 11 月宣稱用 Claude 證明黎曼猜想。核對 <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">OpenAI 公告</a> 與數學家<a href="https://terrytao.wordpress.com/2026/10/04/on-classical-solutions-and-singularity-formation-in-incompressible-fluids/" target="_blank" rel="noopener noreferrer">陶哲軒 10 月分析</a>，OpenAI 提交的證明附帶<strong>「平滑外力（smooth forcing）」</strong>假設，與無外力情形不同，且兩項宣稱截至年底皆尚未獲 Clay 數學研究所正式認可。陶哲軒亦在 <a href="https://mathstodon.xyz/@tao/117207849921390904" target="_blank" rel="noopener noreferrer">Mathstodon</a> 提醒，缺乏人類可理解性的解答若成為常態，可能動搖數學界累積直覺的根基。</p></aside>
 <h3>4. 公開漏洞數一年翻倍破 10.7 萬，武器化縮到 24 小時內</h3>
 <p><strong>漏洞從被發現到被拿來武器化的時間窗口，已經比多數組織的修補週期還短。</strong></p>
@@ -438,14 +458,22 @@ code{border-radius:var(--th-radius-code)}
 
   function showTip(wrap, tip, clientX, clientY, html) {
     tip.innerHTML = html;
+    const mob = window.innerWidth < 540;
+    if (mob) {
+      tip.classList.add("is-inline", "show");
+      tip.style.left = "";
+      tip.style.top = "";
+      return;
+    }
+    tip.classList.remove("is-inline");
     tip.classList.add("show");
     const r = wrap.getBoundingClientRect();
     const tw = Math.min(tip.offsetWidth || 220, 240);
     const th = tip.offsetHeight || 80;
     let x = clientX - r.left + 12;
-    let y = clientY - r.top - 14;
+    let y = clientY - r.top - th - 14;
     if (x + tw > r.width - 8) x = Math.max(8, clientX - r.left - tw - 12);
-    if (y < 6) y = 8;
+    if (y < 6) y = clientY - r.top + 14;
     if (y + th > r.height - 6) y = Math.max(8, r.height - th - 8);
     tip.style.left = x + "px";
     tip.style.top = y + "px";
@@ -509,10 +537,10 @@ code{border-radius:var(--th-radius-code)}
       function renderControls() {
         ctrls.innerHTML = "";
         if (state.table) {
-          hintTxt.textContent = "目前為原始數據表（手機可左右滑動檢視欄位）";
+          hintTxt.textContent = "目前為原始數據表";
           return;
         }
-        const parts = ["💡 懸停或點擊資料點看數值"];
+        const parts = ["💡 點按或懸停資料點看數值"];
         if (cfg.series.length > 1) {
           parts.push("點擊標籤可切換系列");
           cfg.series.forEach(s => {
@@ -589,7 +617,7 @@ code{border-radius:var(--th-radius-code)}
             const onHit = e => {
               if (e && e.stopPropagation) e.stopPropagation();
               guide.setAttribute("x1", cx); guide.setAttribute("x2", cx); guide.setAttribute("opacity", "1");
-              const html = `<strong>${s.name}｜${p.label}</strong>數值：<b>${p.disp || p.val}</b>${p.note ? "<br>" + p.note : ""}`;
+              const html = `<strong>${s.name}｜${p.label}</strong>${cfg.valLabel || "數值"}：<b>${p.disp || p.val}</b>${p.note ? "<br>" + p.note : ""}`;
               const r = hit.getBoundingClientRect();
               const pt = (e && e.touches) ? e.touches[0] : (e && e.clientX ? e : { clientX: r.left + r.width / 2, clientY: r.top });
               showTip(wrap, tip, pt.clientX, pt.clientY, html);
@@ -607,6 +635,7 @@ code{border-radius:var(--th-radius-code)}
 
       const old = fig.querySelector("picture, img");
       if (old) old.style.display = "none";
+      fig.classList.add("has-ic");
       fig.insertBefore(wrap, fig.firstChild);
       render();
       window.addEventListener("resize", () => { if (!state.table) render(); });
@@ -647,10 +676,10 @@ code{border-radius:var(--th-radius-code)}
       function renderControls() {
         ctrls.innerHTML = "";
         if (state.table) {
-          hintTxt.textContent = "目前為原始數據表（手機可左右滑動檢視欄位）";
+          hintTxt.textContent = "目前為原始數據表";
           return;
         }
-        hintTxt.textContent = "💡 懸停或點擊長條查看數值與說明";
+        hintTxt.textContent = "💡 點按或懸停長條看數值";
         if (cfg.modes) {
           cfg.modes.forEach(m => {
             const active = state.mode === m.id;
@@ -708,7 +737,7 @@ code{border-radius:var(--th-radius-code)}
                 if (e && e.stopPropagation) e.stopPropagation();
                 const br = r.getBoundingClientRect();
                 const pt = (e && e.touches) ? e.touches[0] : (e && e.clientX ? e : { clientX: br.left + br.width / 2, clientY: br.top });
-                showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.label}</strong>數值：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
+                showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.label}</strong>${cfg.valLabel || "數值"}：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
               };
               r.addEventListener("mouseenter", onHit); r.addEventListener("click", onHit);
               r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onHit(e); } });
@@ -739,7 +768,7 @@ code{border-radius:var(--th-radius-code)}
               if (e && e.stopPropagation) e.stopPropagation();
               const br = r.getBoundingClientRect();
               const pt = (e && e.touches) ? e.touches[0] : (e && e.clientX ? e : { clientX: br.left + br.width / 2, clientY: br.top });
-              showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.fullLabel || it.label}</strong>數值：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
+              showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.fullLabel || it.label}</strong>${cfg.valLabel || "數值"}：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
             };
             r.addEventListener("mouseenter", onHit); r.addEventListener("click", onHit);
             r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onHit(e); } });
@@ -755,6 +784,7 @@ code{border-radius:var(--th-radius-code)}
 
       const old = fig.querySelector("picture, img");
       if (old) old.style.display = "none";
+      fig.classList.add("has-ic");
       fig.insertBefore(wrap, fig.firstChild);
       render();
       window.addEventListener("resize", () => { if (!state.table) render(); });
@@ -778,6 +808,7 @@ code{border-radius:var(--th-radius-code)}
         });
         buildLineChart({
           title: "算力支出成長對比：Anthropic vs OpenAI（2022–2026）",
+          valLabel: "支出",
           sub: "單位：十億美元（注意兩家分別採季度與年度口徑，虛線為預測）",
           source: "來源：Epoch AI / MIT Tech Review",
           tMin: "2022-01-01", tMax: "2026-08-01",
@@ -803,18 +834,23 @@ code{border-radius:var(--th-radius-code)}
         });
         buildLineChart({
           title: "美、中、歐 AI 模型能力評分（ECI）演進（2024–2026）",
-          sub: "中國開放權重模型追近至僅落後約 3–6 個月",
+          sub: "中國開放權重模型追近至約落後 3–6 個月（歐盟以虛線標示）",
           source: "來源：Epoch AI ECI",
+          valLabel: "ECI",
           tMin: "2024-09-01", tMax: "2027-01-01",
-          xTicks: [["2024-09-01", "2024-09"], ["2025-07-01", "2025-07"], ["2026-04-01", "2026-04"], ["2026-12-01", "2026-12"]],
+          xTicks: [["2024-09-01", "24-09"], ["2025-03-01", "25-03"], ["2025-09-01", "25-09"], ["2026-03-01", "26-03"], ["2026-09-01", "26-09"]],
           yMin: 122, yMax: 180, yTicks: [130, 145, 160, 175],
           series: [
             { key: "us", name: "美國", color: PAL.blue, pts: us },
             { key: "cn", name: "中國", color: PAL.red, pts: cn },
-            { key: "eu", name: "歐盟", color: PAL.amber, pts: eu }
+            { key: "eu", name: "歐盟", color: PAL.amber, dashed: true, pts: eu }
           ],
-          tableHeaders: ["日期", "模型", "機構", "美國 ECI", "中國 ECI", "歐盟 ECI"],
-          tableRows: d2.map(r => [r.d, r.model, r.lab, r.us, r.cn, r.eu])
+          tableHeaders: ["日期", "模型", "機構", "地區", "ECI"],
+          tableRows: d2.map(r => {
+            const reg = r.us !== null ? "美國" : (r.cn !== null ? "中國" : "歐盟");
+            const val = r.us !== null ? r.us : (r.cn !== null ? r.cn : r.eu);
+            return [r.d, r.model, r.lab, reg, Number(val).toFixed(2)];
+          })
         })(fig);
       }
 
@@ -823,6 +859,7 @@ code{border-radius:var(--th-radius-code)}
         const pts = d3.map(r => ({ date: r.d, label: r.d, val: r.min, disp: `${r.min} 分鐘`, note: `模型：${r.m}${r.lo ? `（CI: ${r.lo}–${r.hi} 分）` : ""}` }));
         buildLineChart({
           title: "METR 任務時間視界（50% 成功率對應人類工時）",
+          valLabel: "時間視界",
           sub: "2023 年後倍增週期約 128.7 天；可切換對數／線性刻度檢視",
           source: "來源：METR Time Horizon 1.1",
           tMin: "2023-03-01", tMax: "2026-05-01",
@@ -886,6 +923,7 @@ code{border-radius:var(--th-radius-code)}
         }));
         buildLineChart({
           title: "Nvidia 秋季股價走勢（2026-11-02 至 12-15）",
+          valLabel: "收盤價",
           sub: "收盤價自 $206.69 震盪滑落至 $119.22（區間跌幅約 42.3%）",
           source: "來源：MIT Tech Review / 市場收盤價",
           tMin: "2026-11-02", tMax: "2026-12-15",
@@ -903,6 +941,7 @@ code{border-radius:var(--th-radius-code)}
         const totPts = d7.map(r => ({ date: r.d, label: r.d, val: r.tot, disp: r.tot + "%", note: `其中 AI 硬體：${r.ai_hw}%｜資料中心建設：${r.dc}%` }));
         buildLineChart({
           title: "算力基礎設施佔美國名目 GDP 比重（2015–2026 Q1）",
+          valLabel: "佔比",
           sub: "總比重從長期約 0.6% 翻倍至 1.49%，AI 硬體貢獻主要跳升",
           source: "來源：MIT Tech Review / 美國經濟分析",
           tMin: "2015-01-01", tMax: "2026-01-01",

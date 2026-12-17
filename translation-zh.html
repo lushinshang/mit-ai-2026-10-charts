@@ -145,6 +145,15 @@ code{border-radius:var(--th-radius-code)}
 </style>
 <style data-polish>
 /* Interactive chart wrapper & tooltip styles (mobile-first, tech-blue blueprint) */
+h2, h3 {
+  scroll-margin-top: 72px;
+}
+figure.has-ic figcaption {
+  display: none;
+}
+.ic-svg [tabindex]:focus:not(:focus-visible) {
+  outline: none;
+}
 .ic-wrap {
   position: relative;
   background: #ffffff;
@@ -251,13 +260,24 @@ code{border-radius:var(--th-radius-code)}
   flex-wrap: wrap;
   gap: 6px;
 }
+.ic-tip.is-inline {
+  position: static;
+  opacity: 1;
+  max-width: none;
+  margin-top: 8px;
+  display: none;
+}
+.ic-tip.is-inline.show {
+  display: block;
+}
 .ic-table-wrap {
-  max-height: 320px;
-  overflow-y: auto;
   overflow-x: auto;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   margin-top: 6px;
+}
+.ic-table th, .ic-table td {
+  white-space: nowrap;
 }
 .ic-table {
   width: 100%;
@@ -416,14 +436,22 @@ code{border-radius:var(--th-radius-code)}
 
   function showTip(wrap, tip, clientX, clientY, html) {
     tip.innerHTML = html;
+    const mob = window.innerWidth < 540;
+    if (mob) {
+      tip.classList.add("is-inline", "show");
+      tip.style.left = "";
+      tip.style.top = "";
+      return;
+    }
+    tip.classList.remove("is-inline");
     tip.classList.add("show");
     const r = wrap.getBoundingClientRect();
     const tw = Math.min(tip.offsetWidth || 220, 240);
     const th = tip.offsetHeight || 80;
     let x = clientX - r.left + 12;
-    let y = clientY - r.top - 14;
+    let y = clientY - r.top - th - 14;
     if (x + tw > r.width - 8) x = Math.max(8, clientX - r.left - tw - 12);
-    if (y < 6) y = 8;
+    if (y < 6) y = clientY - r.top + 14;
     if (y + th > r.height - 6) y = Math.max(8, r.height - th - 8);
     tip.style.left = x + "px";
     tip.style.top = y + "px";
@@ -487,10 +515,10 @@ code{border-radius:var(--th-radius-code)}
       function renderControls() {
         ctrls.innerHTML = "";
         if (state.table) {
-          hintTxt.textContent = "目前為原始數據表（手機可左右滑動檢視欄位）";
+          hintTxt.textContent = "目前為原始數據表";
           return;
         }
-        const parts = ["💡 懸停或點擊資料點看數值"];
+        const parts = ["💡 點按或懸停資料點看數值"];
         if (cfg.series.length > 1) {
           parts.push("點擊標籤可切換系列");
           cfg.series.forEach(s => {
@@ -567,7 +595,7 @@ code{border-radius:var(--th-radius-code)}
             const onHit = e => {
               if (e && e.stopPropagation) e.stopPropagation();
               guide.setAttribute("x1", cx); guide.setAttribute("x2", cx); guide.setAttribute("opacity", "1");
-              const html = `<strong>${s.name}｜${p.label}</strong>數值：<b>${p.disp || p.val}</b>${p.note ? "<br>" + p.note : ""}`;
+              const html = `<strong>${s.name}｜${p.label}</strong>${cfg.valLabel || "數值"}：<b>${p.disp || p.val}</b>${p.note ? "<br>" + p.note : ""}`;
               const r = hit.getBoundingClientRect();
               const pt = (e && e.touches) ? e.touches[0] : (e && e.clientX ? e : { clientX: r.left + r.width / 2, clientY: r.top });
               showTip(wrap, tip, pt.clientX, pt.clientY, html);
@@ -585,6 +613,7 @@ code{border-radius:var(--th-radius-code)}
 
       const old = fig.querySelector("picture, img");
       if (old) old.style.display = "none";
+      fig.classList.add("has-ic");
       fig.insertBefore(wrap, fig.firstChild);
       render();
       window.addEventListener("resize", () => { if (!state.table) render(); });
@@ -625,10 +654,10 @@ code{border-radius:var(--th-radius-code)}
       function renderControls() {
         ctrls.innerHTML = "";
         if (state.table) {
-          hintTxt.textContent = "目前為原始數據表（手機可左右滑動檢視欄位）";
+          hintTxt.textContent = "目前為原始數據表";
           return;
         }
-        hintTxt.textContent = "💡 懸停或點擊長條查看數值與說明";
+        hintTxt.textContent = "💡 點按或懸停長條看數值";
         if (cfg.modes) {
           cfg.modes.forEach(m => {
             const active = state.mode === m.id;
@@ -686,7 +715,7 @@ code{border-radius:var(--th-radius-code)}
                 if (e && e.stopPropagation) e.stopPropagation();
                 const br = r.getBoundingClientRect();
                 const pt = (e && e.touches) ? e.touches[0] : (e && e.clientX ? e : { clientX: br.left + br.width / 2, clientY: br.top });
-                showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.label}</strong>數值：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
+                showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.label}</strong>${cfg.valLabel || "數值"}：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
               };
               r.addEventListener("mouseenter", onHit); r.addEventListener("click", onHit);
               r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onHit(e); } });
@@ -717,7 +746,7 @@ code{border-radius:var(--th-radius-code)}
               if (e && e.stopPropagation) e.stopPropagation();
               const br = r.getBoundingClientRect();
               const pt = (e && e.touches) ? e.touches[0] : (e && e.clientX ? e : { clientX: br.left + br.width / 2, clientY: br.top });
-              showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.fullLabel || it.label}</strong>數值：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
+              showTip(wrap, tip, pt.clientX, pt.clientY, `<strong>${it.fullLabel || it.label}</strong>${cfg.valLabel || "數值"}：<b>${it.disp || it.val}</b>${it.note ? "<br>" + it.note : ""}`);
             };
             r.addEventListener("mouseenter", onHit); r.addEventListener("click", onHit);
             r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onHit(e); } });
@@ -733,6 +762,7 @@ code{border-radius:var(--th-radius-code)}
 
       const old = fig.querySelector("picture, img");
       if (old) old.style.display = "none";
+      fig.classList.add("has-ic");
       fig.insertBefore(wrap, fig.firstChild);
       render();
       window.addEventListener("resize", () => { if (!state.table) render(); });
@@ -756,6 +786,7 @@ code{border-radius:var(--th-radius-code)}
         });
         buildLineChart({
           title: "算力支出成長對比：Anthropic vs OpenAI（2022–2026）",
+          valLabel: "支出",
           sub: "單位：十億美元（注意兩家分別採季度與年度口徑，虛線為預測）",
           source: "來源：Epoch AI / MIT Tech Review",
           tMin: "2022-01-01", tMax: "2026-08-01",
@@ -781,18 +812,23 @@ code{border-radius:var(--th-radius-code)}
         });
         buildLineChart({
           title: "美、中、歐 AI 模型能力評分（ECI）演進（2024–2026）",
-          sub: "中國開放權重模型追近至僅落後約 3–6 個月",
+          sub: "中國開放權重模型追近至約落後 3–6 個月（歐盟以虛線標示）",
           source: "來源：Epoch AI ECI",
+          valLabel: "ECI",
           tMin: "2024-09-01", tMax: "2027-01-01",
-          xTicks: [["2024-09-01", "2024-09"], ["2025-07-01", "2025-07"], ["2026-04-01", "2026-04"], ["2026-12-01", "2026-12"]],
+          xTicks: [["2024-09-01", "24-09"], ["2025-03-01", "25-03"], ["2025-09-01", "25-09"], ["2026-03-01", "26-03"], ["2026-09-01", "26-09"]],
           yMin: 122, yMax: 180, yTicks: [130, 145, 160, 175],
           series: [
             { key: "us", name: "美國", color: PAL.blue, pts: us },
             { key: "cn", name: "中國", color: PAL.red, pts: cn },
-            { key: "eu", name: "歐盟", color: PAL.amber, pts: eu }
+            { key: "eu", name: "歐盟", color: PAL.amber, dashed: true, pts: eu }
           ],
-          tableHeaders: ["日期", "模型", "機構", "美國 ECI", "中國 ECI", "歐盟 ECI"],
-          tableRows: d2.map(r => [r.d, r.model, r.lab, r.us, r.cn, r.eu])
+          tableHeaders: ["日期", "模型", "機構", "地區", "ECI"],
+          tableRows: d2.map(r => {
+            const reg = r.us !== null ? "美國" : (r.cn !== null ? "中國" : "歐盟");
+            const val = r.us !== null ? r.us : (r.cn !== null ? r.cn : r.eu);
+            return [r.d, r.model, r.lab, reg, Number(val).toFixed(2)];
+          })
         })(fig);
       }
 
@@ -801,6 +837,7 @@ code{border-radius:var(--th-radius-code)}
         const pts = d3.map(r => ({ date: r.d, label: r.d, val: r.min, disp: `${r.min} 分鐘`, note: `模型：${r.m}${r.lo ? `（CI: ${r.lo}–${r.hi} 分）` : ""}` }));
         buildLineChart({
           title: "METR 任務時間視界（50% 成功率對應人類工時）",
+          valLabel: "時間視界",
           sub: "2023 年後倍增週期約 128.7 天；可切換對數／線性刻度檢視",
           source: "來源：METR Time Horizon 1.1",
           tMin: "2023-03-01", tMax: "2026-05-01",
@@ -864,6 +901,7 @@ code{border-radius:var(--th-radius-code)}
         }));
         buildLineChart({
           title: "Nvidia 秋季股價走勢（2026-11-02 至 12-15）",
+          valLabel: "收盤價",
           sub: "收盤價自 $206.69 震盪滑落至 $119.22（區間跌幅約 42.3%）",
           source: "來源：MIT Tech Review / 市場收盤價",
           tMin: "2026-11-02", tMax: "2026-12-15",
@@ -881,6 +919,7 @@ code{border-radius:var(--th-radius-code)}
         const totPts = d7.map(r => ({ date: r.d, label: r.d, val: r.tot, disp: r.tot + "%", note: `其中 AI 硬體：${r.ai_hw}%｜資料中心建設：${r.dc}%` }));
         buildLineChart({
           title: "算力基礎設施佔美國名目 GDP 比重（2015–2026 Q1）",
+          valLabel: "佔比",
           sub: "總比重從長期約 0.6% 翻倍至 1.49%，AI 硬體貢獻主要跳升",
           source: "來源：MIT Tech Review / 美國經濟分析",
           tMin: "2015-01-01", tMax: "2026-01-01",

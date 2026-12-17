@@ -5,7 +5,7 @@ date: "2026-12-18"
 description: "拆解 MIT Technology Review 2026 年度 10 張圖表：從模型能力與漏洞速度，到算力支出、電網反彈與美國州級法案的真實數據查證。"
 ---
 
-![封面插畫：發光伺服器機櫃、電路防護盾牌與高壓電塔交織的 2026 AI 雙軌失衡意象](images/hero-mit-2026.webp)
+![伺服器機櫃、電路防護盾牌與高壓電塔構成的 2026 AI 算力與基礎設施對照](images/hero-mit-2026.webp)
 
 > **還沒讀過原文？** *MIT Technology Review* 每年年底會用圖表回顧 AI 產業，今年這篇是〈[These 10 charts show what changed in AI in 2026](https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/)〉（12/17）。想先看逐段原文翻譯，可點此讀[完整繁體中文譯本](translation-zh.html)。本文將 10 張圖表全部重繪為繁中互動圖表，並分成四條主線來看。
 
@@ -28,13 +28,13 @@ description: "拆解 MIT Technology Review 2026 年度 10 張圖表：從模型�
 
 ## 一、技術與威脅的自我加速
 
-### 1. 美中模型能力差距縮短到 3 至 6 個月
+### 1. 美中模型能力差距縮短到 3–6 個月
 
 **美國靠閉源前沿領先，中國靠可免費下載的開放權重模型快速逼近。**
 
 ![美、中、歐 AI 模型能力評分（ECI）演進趨勢（2024–2026）](images/fig-02-china-zh.svg)
 
-在整合超過 50 項基準測試的 Epoch 能力指數（ECI）上，2024 年 9 月美國 `o1-mini` 為 135.3 分、中國 `Qwen2.5-72B` 為 127.3 分；到了 2026 年底，美國前沿模型已達 175 分，中國開放權重模型也追到 160.9 分，大約等於美國三到六個月前的水準。點選上圖各資料點可看個別模型與機構。
+在整合超過 50 項基準測試的 Epoch 能力指數（ECI）上，2024 年 9 月美國 o1-mini 為 135.3 分、中國 Qwen2.5-72B 為 127.3 分；到了 2026 年底，美國前沿模型達 175 分，中國開放權重模型最高來到 160.9 分（10 月 Kimi K3.1 Pro；12 月 DeepSeek V4.1 Flash 為 158.9 分），大致落在美國 2026 年 3–6 個月前的水準；歐盟 Mistral Large 4 則為 154.9 分。
 
 > **🔎 查證邊界**：開放權重（open-weight）通常不含訓練資料與完整訓練程式碼。權重一旦公開，安全限制可以被低成本微調移除，且無法從遠端撤回；但這也讓企業與政府能在完全斷網的內網環境部署模型做弱點掃描，不必把敏感原始碼傳給外部 API。
 
@@ -44,7 +44,7 @@ description: "拆解 MIT Technology Review 2026 年度 10 張圖表：從模型�
 
 ![METR 模型任務時間視界（Time Horizon 1.1）指數成長趨勢](images/fig-03-metr-zh.svg)
 
-METR 的 `Time Horizon 1.1` 快照顯示，2023 年後模型在軟體工程與研究任務的 50% 成功率時間視界約每 **128.7 天**（信賴區間 104–158 天）翻一倍，到 2026 年 4 月 `Claude Mythos Preview` 已達 1,044.8 分鐘（約 17.4 小時）。
+METR 的 Time Horizon 1.1 快照顯示，2023 年後模型在軟體工程與研究任務的 50% 成功率時間視界約每 **128.7 天**（信賴區間 104–158 天）翻一倍，到 2026 年 4 月 Claude Mythos Preview 已達 1,044.8 分鐘（約 17.4 小時）。
 
 > **🔎 查證邊界**：原文把 Anthropic 6 月「Claude 寫了公司 80% 程式碼」與 METR 11 月報告並列為「AI 佔研發加速約 80%」。回頭核對 [Anthropic 原文](https://www.anthropic.com/institute/recursive-self-improvement) 與 [METR 11 月 5 日評估](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)：寫了多少行程式碼，與誰在做研究決策是兩回事；METR 估計研發速度確實提高為 **1.9 倍**（區間 1.5–2.8 倍），但僅寫明「大部分來自人類使用 AI 工具輔助」，且 Anthropic 刪除了部分高資訊量證據。若把成功率門檻從 50% 拉高到 80%，時間視界會短很多。比較實際的工程麻煩是：AI 一天產出的程式碼，人類審查員看不完，審查容易變成蓋章。
 
@@ -56,7 +56,7 @@ METR 的 `Time Horizon 1.1` 快照顯示，2023 年後模型在軟體工程與�
 
 ![AI 在頂尖專家級數學難題上的 pass@1 準確率飆升（2025–2026）](images/fig-04-math-zh.svg)
 
-上圖最頂端的 `GPT 6.1 Sol (max)` 動用了最大推論算力，且題目存在訓練資料重疊或題數限制的可能，不能與早期 `o4-mini` 直接劃上等號。
+上圖最頂端的 GPT 6.1 Sol (max) 動用了最大推論算力，且題目存在訓練資料重疊或題數限制的可能，不能與早期 o4-mini 直接劃上等號。
 
 > **🔎 查證邊界**：原文提到 OpenAI 9 月宣稱解出千禧年大獎難題之一的納維-斯托克斯方程（Navier-Stokes），以及有研究人員 11 月宣稱用 Claude 證明黎曼猜想。核對 [OpenAI 公告](https://openai.com/index/navier-stokes-solution/) 與數學家[陶哲軒 10 月分析](https://terrytao.wordpress.com/2026/10/04/on-classical-solutions-and-singularity-formation-in-incompressible-fluids/)，OpenAI 提交的證明附帶**「平滑外力（smooth forcing）」**假設，與無外力情形不同，且兩項宣稱截至年底皆尚未獲 Clay 數學研究所正式認可。陶哲軒亦在 [Mathstodon](https://mathstodon.xyz/@tao/117207849921390904) 提醒，缺乏人類可理解性的解答若成為常態，可能動搖數學界累積直覺的根基。
 
